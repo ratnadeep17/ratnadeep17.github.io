@@ -1,13 +1,255 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/react.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ratnadeep Kamble</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: left-aligned single column, hero pairs intro with an API-response card that states the facts; sections use a label rail + content grid. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --fg: #0d1420;
+  --muted: #55627a;
+  --line: #dde3ec;
+  --accent: #1f4fe0;
+  --accent-soft: #e6ecfd;
+  --code-bg: #0d1420;
+  --code-fg: #d6deeb;
+  --code-key: #8fb0ff;
+  --code-str: #9fe3b5;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1019; --surface: #121a27; --fg: #e8edf6; --muted: #93a0b8; --line: #243044;
+    --accent: #7ea1ff; --accent-soft: #17254a; --code-bg: #070b12; --code-fg: #d6deeb;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1019; --surface: #121a27; --fg: #e8edf6; --muted: #93a0b8; --line: #243044;
+  --accent: #7ea1ff; --accent-soft: #17254a; --code-bg: #070b12; --code-fg: #d6deeb;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+.mono { font-family: var(--font-mono); }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+nav .name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: .92rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; padding-block: 64px 72px; align-items: center; }
+.eyebrow { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; letter-spacing: -.02em; }
+.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin: 20px 0 28px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 500; text-decoration: none; font-size: .95rem; border: 1px solid var(--line); color: var(--fg); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #0b1019; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0b1019; } }
+.btn:hover { border-color: var(--accent); }
+
+.code { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 18px 20px; font-family: var(--font-mono); font-size: .82rem; line-height: 1.75; overflow-x: auto; min-width: 0; }
+.code .bar { color: #6b7a93; margin-bottom: 8px; font-size: .75rem; }
+.code .k { color: var(--code-key); } .code .s { color: var(--code-str); }
+.code pre { margin: 0; font: inherit; }
+
+section { padding-block: 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; }
+section > h2 { font-family: var(--font-mono); font-weight: 500; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
+.content { min-width: 0; }
+
+.job { padding-bottom: 36px; }
+.job:last-child { padding-bottom: 0; }
+.job-head { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; align-items: baseline; }
+.job h3 { font-size: 1.35rem; font-weight: 600; }
+.job .org { color: var(--muted); margin: 2px 0 0; }
+.dates { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+.job ul { margin: 14px 0 0; padding-left: 1.1rem; max-width: 42rem; }
+.job li { margin-bottom: 10px; }
+.job li strong { font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag { font-family: var(--font-mono); font-size: .76rem; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.skill-group h3 { font-size: 1rem; margin-bottom: 8px; }
+.skill-group p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+.edu { display: grid; gap: 18px; }
+.edu div { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; }
+.edu h3 { font-size: 1.05rem; font-weight: 600; }
+.edu p { margin: 2px 0 0; color: var(--muted); font-size: .94rem; }
+
+.contact-list { display: grid; gap: 14px; max-width: 34rem; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.row .label { font-family: var(--font-mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); width: 80px; }
+.row .val { flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all; }
+.copy { font: inherit; font-size: .82rem; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+
+footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 40px 48px; }
+  section { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 40px; }
+  .row .label { width: 100%; }
+}
+</style>
+
+<div class="wrap">
+  <nav>
+    <span class="name">Ratnadeep Kamble</span>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Software Developer · Mumbai</p>
+      <h1>I build backend systems people use every day.</h1>
+      <p class="lead">Software developer at IIT Bombay's Application Software Centre, working with Spring Boot and SQL on payments, estate operations and hospital records. I care about user-friendly applications that hold up at scale.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/ratnadeeepk" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="code" aria-label="Summary of Ratnadeep Kamble as a JSON response">
+      <div class="bar">GET /developers/ratnadeep-kamble &nbsp;·&nbsp; 200 OK</div>
+<pre>{
+  <span class="k">"role"</span>: <span class="s">"Software Developer"</span>,
+  <span class="k">"org"</span>: <span class="s">"IIT Bombay, ASC"</span>,
+  <span class="k">"since"</span>: <span class="s">"2024-10"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"Spring Boot"</span>,
+            <span class="s">"MySQL"</span>, <span class="s">"ReactJS"</span>],
+  <span class="k">"experience"</span>: <span class="s">"3+ years"</span>,
+  <span class="k">"degree"</span>: <span class="s">"B.Tech CSE, 2023"</span>,
+  <span class="k">"location"</span>: <span class="s">"Mumbai, IN"</span>
+}</pre>
+    </div>
+  </header>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="content">
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Software Developer</h3>
+            <p class="org">IIT Bombay, Application Software Centre</p>
+          </div>
+          <span class="dates">Oct 2024 – Present</span>
+        </div>
+        <ul>
+          <li><strong>Payment Link Service.</strong> Designed and built a secure backend that generates one-click payment links embedded in invoices, so vendors can pay online. It supports tracking, partial and full payments, and integrates with departmental workflows.</li>
+          <li><strong>Estate Management System.</strong> Contributed to backend development for the institute's estate operations platform, improving data management and process automation across residential buildings, staff quarters and related modules.</li>
+          <li><strong>Hospital Management System (Medsum).</strong> Supported development of a healthcare platform for the IIT Bombay hospital, letting doctors keep digital patient records and streamline medical workflows.</li>
+        </ul>
+        <div class="tags"><span class="tag">Spring Boot</span><span class="tag">SQL</span><span class="tag">Payments</span><span class="tag">Healthcare</span></div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Software Developer</h3>
+            <p class="org">RI Equation LLP · Pune District</p>
+          </div>
+          <span class="dates">Jul 2023 – Aug 2024</span>
+        </div>
+        <ul>
+          <li><strong>Solinas.</strong> Built a dynamic web application with a focus on backend development. Implemented backend functionality and database integration using the Spring Boot framework, tuned for performance and a responsive user experience.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java Spring Boot</span><span class="tag">MySQL</span><span class="tag">Angular</span><span class="tag">GitLab</span><span class="tag">WinSCP</span><span class="tag">PuTTY</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="content skills">
+      <div class="skill-group"><h3>Backend</h3><p>Java, Spring Boot, REST services, database integration</p></div>
+      <div class="skill-group"><h3>Data</h3><p>SQL, MySQL</p></div>
+      <div class="skill-group"><h3>Frontend</h3><p>Angular</p></div>
+      <div class="skill-group"><h3>Tools</h3><p>GitLab, WinSCP, PuTTY</p></div>
+      <div class="skill-group"><h3>Focus areas</h3><p>Scalable web applications, application development, execution management systems</p></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="content edu">
+      <div>
+        <div style="display:block">
+          <h3>B.Tech, Computer Science and Engineering</h3>
+          <p>D. Y. Patil College of Engineering &amp; Technology, Kasaba Bawada</p>
+        </div>
+        <span class="dates">2019 – 2023</span>
+      </div>
+      <div>
+        <div style="display:block">
+          <h3>12th</h3>
+          <p>D. C. Narke Junior College, Kuditre</p>
+        </div>
+        <span class="dates">2018 – 2019</span>
+      </div>
+      <div>
+        <div style="display:block">
+          <h3>10th</h3>
+          <p>New English School, Khupire</p>
+        </div>
+        <span class="dates">2016 – 2017</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="content">
+      <p style="margin-top:0;max-width:34rem">Open to conversations about backend roles and interesting products. Email is the quickest way to reach me.</p>
+      <div class="contact-list">
+        <div class="row"><span class="label">Email</span><span class="val" id="v-email">ratnadeepkamble02001@gmail.com</span><button class="copy" type="button" data-target="v-email">Copy</button></div>
+        <div class="row"><span class="label">Phone</span><span class="val" id="v-phone">+91 77579 52607</span><button class="copy" type="button" data-target="v-phone">Copy</button></div>
+        <div class="row"><span class="label">LinkedIn</span><span class="val"><a href="https://www.linkedin.com/in/ratnadeeepk" target="_blank" rel="noopener">linkedin.com/in/ratnadeeepk</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Ratnadeep Kamble</span>
+    <span>Mumbai, Maharashtra, India</span>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.target);
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+    };
+    try { navigator.clipboard.writeText(el.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+
+</body></html>
